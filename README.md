@@ -2,7 +2,7 @@
 
 SenseGo is a physical Go (Weiqi) board that senses every stone and its color through the board itself. The goal is to send the live position to [LucidGo](https://github.com/YianXie/LucidGo), have [LucidTree](https://github.com/YianXie/LucidTree) analyze it, and show the suggested move with LEDs under the intersections.
 
-> **Status: stage 0, testing.** Three sensors work on a breadboard. There is no playable board yet.
+> **Status: stage 0 tests passed.** Three sensors detect black, white, and empty on a breadboard. Stage 1 is next. There is no playable board yet.
 
 ## How it works
 
@@ -22,22 +22,22 @@ LEDs ← Pico ← Raspberry Pi (suggested move)
 
 Each stage has to pass its gate before the next one starts.
 
-| Stage | Target | Scope | Gate |
-| --- | --- | --- | --- |
-| **0. Polarity test** (current) | Jan 2027 | A few sensors and magnets on a breadboard with a Pico | Empty, black, and white separate cleanly, even with stones off-center and neighboring points occupied |
-| **1. 9×9 prototype** | Feb 2027 | 81 sensors read through multiplexers and an external ADC | 99% correct over a 100-move game |
-| **2. PCB and integration** | Aug 2027 | Custom PCB, LEDs, frame, Raspberry Pi bridge, and a live mode in LucidGo | A full game syncs live with hints lit |
-| **3. 19×19** (optional) | Not set | 361 sensors and a larger power design | Starts only once stage 2 is finished and documented |
+| Stage                          | Target   | Scope                                                                    | Gate                                                                                                  |
+| ------------------------------ | -------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| **0. Polarity test** (passed)  | Jan 2027 | A few sensors and magnets on a breadboard with a Pico                    | Empty, black, and white separate cleanly, even with stones off-center and neighboring points occupied |
+| **1. 9×9 prototype**           | Feb 2027 | 81 sensors read through multiplexers and an external ADC                 | 99% correct over a 100-move game                                                                      |
+| **2. PCB and integration**     | Aug 2027 | Custom PCB, LEDs, frame, Raspberry Pi bridge, and a live mode in LucidGo | A full game syncs live with hints lit                                                                 |
+| **3. 19×19** (optional)        | Not set  | 361 sensors and a larger power design                                    | Starts only once stage 2 is finished and documented                                                   |
 
 ## Stage 0 setup
 
-| Part | Used |
-| --- | --- |
-| Microcontroller | Raspberry Pi Pico H, running MicroPython |
-| Sensors | 3 × TI DRV5055 (A3 version), powered from 3.3 V |
-| Sensor outputs | GP26, GP27, GP28 (the Pico's ADC pins) |
-| Magnets | 5 × 2 mm N35 neodymium discs |
-| Point spacing | 22 mm |
+| Part            | Used                                            |
+| --------------- | ----------------------------------------------- |
+| Microcontroller | Raspberry Pi Pico H, running MicroPython        |
+| Sensors         | 3 × TI DRV5055 (A3 version), powered from 3.3 V |
+| Sensor outputs  | GP26, GP27, GP28 (the Pico's ADC pins)          |
+| Magnets         | 5 × 2 mm N35 neodymium discs                    |
+| Point spacing   | 22 mm                                           |
 
 ### Results so far
 
@@ -45,9 +45,9 @@ Each voltage is the mean of 50 readings over 10 seconds, and each change is meas
 
 **Centered stones**, one at a time:
 
-| | Sensor 1 | Sensor 2 | Sensor 3 |
-| --- | --- | --- | --- |
-| Empty | 1.698 V | 1.689 V | 1.692 V |
+|             | Sensor 1           | Sensor 2           | Sensor 3           |
+| ----------- | ------------------ | ------------------ | ------------------ |
+| Empty       | 1.698 V            | 1.689 V            | 1.692 V            |
 | Black stone | 2.751 V (+1.053 V) | 2.942 V (+1.253 V) | 2.728 V (+1.036 V) |
 | White stone | 0.717 V (−0.981 V) | 0.545 V (−1.144 V) | 0.687 V (−1.005 V) |
 
@@ -55,24 +55,34 @@ Black and white move the voltage in opposite directions. In every single-stone t
 
 **Normal placement:** each color was placed on sensor 2 by eye 10 times, as in a real game. The target was a change of at least 0.15 V.
 
-| | Passed | Smallest change | Largest change |
-| --- | --- | --- | --- |
-| Black | 10/10 | +0.236 V | +1.197 V |
-| White | 10/10 | −0.611 V | −1.108 V |
+|       | Passed | Smallest change | Largest change |
+| ----- | ------ | --------------- | -------------- |
+| Black | 10/10  | +0.236 V        | +1.197 V       |
+| White | 10/10  | −0.611 V        | −1.108 V       |
 
 **Off-center stones** on sensor 2. The distances are approximate because they were set by eye with a ruler. The white stone probably moved less than listed, so black is the safer guide.
 
-| Distance (approx.) | Black | White |
-| --- | --- | --- |
-| 1 mm | +0.756 V | −1.051 V |
-| 2 mm | +0.441 V | −0.884 V |
-| 3 mm | +0.196 V | −0.714 V |
-| 4 mm | +0.057 V | −0.409 V |
-| 5 mm | −0.025 V | −0.185 V |
+| Distance (approx.) | Black    | White    |
+| ------------------ | -------- | -------- |
+| 1 mm               | +0.756 V | −1.051 V |
+| 2 mm               | +0.441 V | −0.884 V |
+| 3 mm               | +0.196 V | −0.714 V |
+| 4 mm               | +0.057 V | −0.409 V |
+| 5 mm               | −0.025 V | −0.185 V |
 
 Based on these results, `src/main.py` counts a stone as placed above 0.10 V of change and removed below 0.05 V. A black stone about 4 mm off center would still be missed.
 
-Still to test: a point whose neighbors are both occupied, and stone detection in `src/main.py` running on the Pico.
+**Occupied neighbors**, with `src/main.py` running on the Pico. A black stone stayed on point 1 and a white stone on point 3 while point 2 changed:
+
+| Point 2       | Change on sensor 2 | Detected |
+| ------------- | ------------------ | -------- |
+| Empty         | within ±0.005 V    | `empty`  |
+| Black stone   | about +0.90 V      | `black`  |
+| Black removed | within ±0.005 V    | `empty`  |
+| White stone   | about −0.40 V      | `white`  |
+| White removed | within ±0.005 V    | `empty`  |
+
+Points 1 and 3 kept reading `black` and `white` throughout. In this run the empty sensors read about 1.82 V, compared with about 1.69 V in the tests above. The cause is not known yet. The script measures the empty voltage at startup, so detection still worked.
 
 ### Run the test
 
