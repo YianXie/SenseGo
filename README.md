@@ -41,28 +41,52 @@ Each stage has to pass its gate before the next one starts.
 
 ### Results so far
 
-These are readings with a white stone centered on one sensor at a time. Each value is the mean of 50 readings over 10 seconds.
+Each voltage is the mean of 50 readings over 10 seconds, and each change is measured from that sensor's empty reading.
+
+**Centered stones**, one at a time:
 
 | | Sensor 1 | Sensor 2 | Sensor 3 |
 | --- | --- | --- | --- |
-| Empty | 1.676 V | 1.666 V | 1.670 V |
-| White stone on this sensor | 1.075 V | 0.612 V | 0.565 V |
-| Change | −0.601 V | −1.054 V | −1.105 V |
+| Empty | 1.698 V | 1.689 V | 1.692 V |
+| Black stone | 2.751 V (+1.053 V) | 2.942 V (+1.253 V) | 2.728 V (+1.036 V) |
+| White stone | 0.717 V (−0.981 V) | 0.545 V (−1.144 V) | 0.687 V (−1.005 V) |
 
-Neighboring sensors moved by 0.006 V or less, so a stone barely affects the next point at this spacing. Sensor 1 responds less than the other two, and the cause is not known yet.
+Black and white move the voltage in opposite directions. In every single-stone test, the sensors without a stone moved by 0.008 V or less, so a stone barely affects the next point at this spacing.
 
-Still to test: off-center stones and black stones on all three sensors. An earlier single-sensor check did show the opposite polarity moving the voltage the other way.
+**Normal placement:** each color was placed on sensor 2 by eye 10 times, as in a real game. The target was a change of at least 0.15 V.
+
+| | Passed | Smallest change | Largest change |
+| --- | --- | --- | --- |
+| Black | 10/10 | +0.236 V | +1.197 V |
+| White | 10/10 | −0.611 V | −1.108 V |
+
+**Off-center stones** on sensor 2. The distances are approximate because they were set by eye with a ruler. The white stone probably moved less than listed, so black is the safer guide.
+
+| Distance (approx.) | Black | White |
+| --- | --- | --- |
+| 1 mm | +0.756 V | −1.051 V |
+| 2 mm | +0.441 V | −0.884 V |
+| 3 mm | +0.196 V | −0.714 V |
+| 4 mm | +0.057 V | −0.409 V |
+| 5 mm | −0.025 V | −0.185 V |
+
+Based on these results, `src/main.py` counts a stone as placed above 0.10 V of change and removed below 0.05 V. A black stone about 4 mm off center would still be missed.
+
+Still to test: a point whose neighbors are both occupied, and stone detection in `src/main.py` running on the Pico.
 
 ### Run the test
 
 1. Wire each sensor to 3.3 V and GND, with its output on GP26, GP27, or GP28.
-2. Open `src/main.py` in Thonny and run it on the Pico.
+2. Clear the board, so the script can measure each sensor's empty voltage.
+3. Open `src/main.py` in Thonny and run it on the Pico.
 
-The script prints 50 rows of voltages, then the total and average for each sensor.
+The script prints each sensor's voltage, its change from empty, and `empty`, `black`, or `white`, until you press Stop.
+
+To record test measurements instead, set `MEASURE_ONLY = True` at the top of the file. The script then prints 50 rows of voltages, followed by the total and average for each sensor.
 
 ## Repository
 
-- `src/main.py`: stage 0 sensor test
+- `src/main.py`: stage 0 stone detection and sensor test
 - `cad/`: 3D-print files for the stage 0 board, tray, and stone
 
 ## License
