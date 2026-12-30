@@ -82,7 +82,7 @@ Based on these results, `src/main.py` counts a stone as placed above 0.10 V of c
 | White stone   | about −0.40 V      | `white`  |
 | White removed | within ±0.005 V    | `empty`  |
 
-Points 1 and 3 kept reading `black` and `white` throughout. In this run the empty sensors read about 1.82 V, compared with about 1.69 V in the tests above. The cause is not known yet. The script measures the empty voltage at startup, so detection still worked.
+Points 1 and 3 kept reading `black` and `white` throughout. In this run the empty sensors read about 1.82 V, compared with about 1.69 V in the tests above. The likely cause was a loose jumper wire, probably the shared ground: after all the jumpers were pushed in, with no magnets nearby, the readings returned to 1.67 V, 1.66 V, and 1.66 V. The script measures the empty voltage at startup, so detection still worked.
 
 ### Run the test
 
