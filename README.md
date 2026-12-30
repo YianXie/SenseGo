@@ -29,6 +29,23 @@ Each stage has to pass its gate before the next one starts.
 | **2. PCB and integration**     | Aug 2027 | Custom PCB, LEDs, frame, Raspberry Pi bridge, and a live mode in LucidGo | A full game syncs live with hints lit                                                                 |
 | **3. 19×19** (optional)        | Not set  | 361 sensors and a larger power design                                    | Starts only once stage 2 is finished and documented                                                   |
 
+## Related project: Saiboard
+
+SenseGo is not the first board of this kind. [Saiboard](https://github.com/miliar/saiboard) by [miliar](https://github.com/miliar) is an open-source 19×19 Go board built on the same idea: a magnet in each stone, a Hall sensor under each point, and LEDs that show AI suggestions. It also has a touch plate that detects when a move is finished, and a web app for playing and reviewing games.
+
+SenseGo is a separate, smaller project. It starts at 9×9, is designed to work with LucidGo and LucidTree, and publishes its detection test results below. It does not use Saiboard's code or design files, which are licensed under GPL-3.0.
+
+SenseGo has only finished stage 0, so the last column is not built yet:
+
+|             | Saiboard                                                       | SenseGo today                        | SenseGo plan                                                   |
+| ----------- | -------------------------------------------------------------- | ------------------------------------ | -------------------------------------------------------------- |
+| Board       | 19×19, CNC-cut wood                                            | No board yet, only a breadboard test | 9×9 prototype (stage 1)                                        |
+| Sensors     | 361 AH49E Hall sensors                                         | 3 DRV5055 Hall sensors               | 81 DRV5055 Hall sensors (stage 1)                              |
+| Stones      | Resin, with a 7×4 mm N35 magnet inside a zinc-plated steel nut | 5×2 mm N35 magnet in the base        | Same magnets                                                   |
+| Electronics | ESP32-S3 and several custom PCBs                               | Raspberry Pi Pico H on a breadboard  | Multiplexers and an ADC (stage 1), then a custom PCB (stage 2) |
+| AI hints    | KataGo on a Raspberry Pi 4, shown with LEDs                    | None                                 | LucidTree, shown with LEDs (stage 2)                           |
+| App         | Flutter web app                                                | Not connected to LucidGo yet         | Live mode in LucidGo (stage 2)                                 |
+
 ## Stage 0 setup
 
 | Part            | Used                                            |
