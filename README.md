@@ -113,9 +113,21 @@ The script prints each sensor's voltage, its change from empty, and `empty`, `bl
 
 To record test measurements instead, set `MEASURE_ONLY = True` at the top of the file. The script then prints 50 rows of voltages, followed by the total and average for each sensor.
 
+### Show the live board
+
+`src/live_board.py` runs on your computer and draws the detected stones on a 3×3 board in real time. Only the three points with sensors can show a stone.
+
+1. Set `MEASURE_ONLY = False` in `src/main.py`.
+2. Quit Thonny, because only one program can use the Pico at a time.
+3. Install the two packages it needs: `pip install pygame-ce mpremote`.
+4. Clear the board, then run `python src/live_board.py`. It starts `src/main.py` on the Pico for you.
+
+If the stones appear on the wrong points, change `SENSOR_POINTS` near the top of the file.
+
 ## Repository
 
 - `src/main.py`: stage 0 stone detection and sensor test
+- `src/live_board.py`: live 3×3 board for the stage 0 demo, run on a computer
 - `cad/`: 3D-print files for the stage 0 board, tray, and stone
 
 ## License
