@@ -60,6 +60,8 @@ SenseGo has only finished stage 0, so the last column is not built yet:
 
 Each voltage is the mean of 50 readings over 10 seconds, and each change is measured from that sensor's empty reading.
 
+The recorded measurements, including every individual normal-placement reading, are in the [stage 0 testing results spreadsheet](https://docs.google.com/spreadsheets/d/16ApeBxbBtgtdV9sXwP4dh_KkZwrkBLQKohahvKoXRx8/edit?usp=sharing). The occupied-neighbors check is recorded only in this README.
+
 **Centered stones**, one at a time:
 
 |             | Sensor 1           | Sensor 2           | Sensor 3           |
