@@ -124,10 +124,30 @@ To record test measurements instead, set `MEASURE_ONLY = True` at the top of the
 
 If the stones appear on the wrong points, change `SENSOR_POINTS` near the top of the file.
 
+## Stage 1 multiplexer test
+
+Stage 1 reads many sensors through CD74HC4067 multiplexers. `src/mux_test.py` is the first step: it reads the three stage 0 sensors through one multiplexer, so the voltages can be compared with the results above. It has only been checked with simulated sensors so far, not on the real Pico.
+
+| Multiplexer pin | Connect to     |
+| --------------- | -------------- |
+| VCC             | Pico 3.3 V     |
+| GND, EN         | Ground         |
+| S0, S1, S2, S3  | GP10 to GP13   |
+| SIG             | GP26           |
+| C0, C1, C2      | Sensor outputs |
+
+1. Unplug the Pico, and move the sensor outputs off GP26, GP27, and GP28.
+2. Wire the multiplexer as shown, then plug the Pico back in.
+3. Keep all magnets away, then open `src/mux_test.py` in Thonny and run it on the Pico.
+4. Place a stone on one sensor at a time. Only that sensor's channel should change.
+
+Channels C0 to C2 never switch S2 or S3. To test those wires too, move the sensor outputs to C4, C8, and C15, set `CHANNELS = [4, 8, 15]`, and run it again.
+
 ## Repository
 
 - `src/main.py`: stage 0 stone detection and sensor test
 - `src/live_board.py`: live 3×3 board for the stage 0 demo, run on a computer
+- `src/mux_test.py`: stage 1 test that reads three sensors through one multiplexer
 - `cad/`: 3D-print files for the stage 0 board, tray, and stone
 
 ## License
